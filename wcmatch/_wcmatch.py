@@ -309,16 +309,8 @@ class WcRegexp(util.Immutable, Generic[AnyStr]):
         )
 
     def __ne__(self, other: Any) -> bool:
-        """Equal."""
-
-        return (
-            not isinstance(other, WcRegexp) or
-            self._include != other._include or
-            self._exclude != other._exclude or
-            self._real != other._real or
-            self._path != other._path or
-            self._follow != other._follow
-        )
+        """Not equal."""
+        return not self.__eq__(other)
 
     def match(
         self,
