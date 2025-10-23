@@ -795,15 +795,6 @@ def _compile(pattern: AnyStr, flags: int) -> Pattern[AnyStr]:
 class WcSplit(Generic[AnyStr]):
     """Class that splits patterns on |."""
 
-    def __init__(self, pattern: AnyStr, flags: int) -> None:
-        """Initialize."""
-
-        self.pattern = pattern  # type: AnyStr
-        self.pathname = bool(flags & PATHNAME)
-        self.extend = bool(flags & EXTMATCH)
-        self.unix = is_unix_style(flags)
-        self.bslash_abort = not self.unix
-
     def _sequence(self, i: util.StringIter) -> None:
         """Handle character group."""
 
