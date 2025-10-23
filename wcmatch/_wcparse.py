@@ -375,7 +375,7 @@ def _get_win_drive(
                 part.append(RE_WIN_DRIVE_UNESCAPE.sub(r'\1', m2.group(1)))
                 slash = bool(m2.group(2))
                 if is_special:
-                    if count == first and part[-1].lower() == 'unc':
+                    if part[-1].lower() == 'unc' and count == first:
                         complete += 2
                     elif count == first and part[-1].lower() == 'global':
                         first += 1
@@ -386,7 +386,7 @@ def _get_win_drive(
                 if not regex:
                     drive = '\\\\{}{}'.format('\\'.join(part), '\\' if slash else '')
                 else:
-                    drive = r'[\\/]{2}' + r'[\\/]'.join([escape_drive(p, case_sensitive) for p in part])
+                    drive = r'[\\/]'.join([escape_drive(p, case_sensitive) for p in part]) + r'[\\/]{2}'
     elif pattern.startswith(('\\\\', '/')):
         root_specified = True
 
