@@ -471,9 +471,9 @@ def is_negative(pattern: AnyStr, flags: int) -> bool:
     if flags & MINUSNEGATE:
         return bool(flags & NEGATE and pattern[0:1] in MINUS_NEGATIVE_SYM)
     elif flags & EXTMATCH:
-        return bool(flags & NEGATE and pattern[0:1] in NEGATIVE_SYM and pattern[1:2] not in ROUND_BRACKET)
-    else:
         return bool(flags & NEGATE and pattern[0:1] in NEGATIVE_SYM)
+    else:
+        return bool(flags & NEGATE and pattern[0:1] in NEGATIVE_SYM and pattern[1:2] not in ROUND_BRACKET)
 
 
 def tilde_pos(pattern: AnyStr, flags: int) -> int:
