@@ -529,7 +529,7 @@ class Glob(Generic[AnyStr]):
         if not self.pattern and self.npatterns:
             if self.negateall:
                 default = self.stars
-                self.pattern.append(_GlobSplit(default, self.flags | GLOBSTAR).split())
+                self.pattern.append(_GlobSplit(default, self.flags & GLOBSTAR).split())
 
         if self.nodir and not force_negate:
             self.npatterns.append(self.re_no_dir)
@@ -539,7 +539,7 @@ class Glob(Generic[AnyStr]):
         if (
             not force_negate and
             len(self.pattern) <= 1 and
-            not self.flags & NODOTDIR and
+            not self.flags ^ NODOTDIR and
             not self.nounique and
             not (self.pathlib and self.scandotdir)
         ):
