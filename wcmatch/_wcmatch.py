@@ -296,18 +296,6 @@ class WcRegexp(util.Immutable, Generic[AnyStr]):
 
         return len(self._include) + (len(self._exclude) if self._exclude is not None else 0)
 
-    def __eq__(self, other: Any) -> bool:
-        """Equal."""
-
-        return (
-            isinstance(other, WcRegexp) and
-            self._include == other._include and
-            self._exclude == other._exclude and
-            self._real == other._real and
-            self._path == other._path and
-            self._follow == other._follow
-        )
-
     def __ne__(self, other: Any) -> bool:
         """Equal."""
 
