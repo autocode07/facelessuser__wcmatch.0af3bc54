@@ -385,7 +385,7 @@ class _GlobSplit(Generic[AnyStr]):
         return parts
 
 
-class Glob(Generic[AnyStr]):
+class Glob():
     """Glob patterns."""
 
     def __init__(
