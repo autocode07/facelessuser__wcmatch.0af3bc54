@@ -1601,18 +1601,6 @@ class WcParse(Generic[AnyStr]):
                     current.append(self.sep)
             elif c == '\\':
                 index = i.index
-                try:
-                    value = self._references(i)
-                    if self.dir_start:
-                        self.clean_up_inverse(current)
-                        self.consume_path_sep(i)
-                        self.matchbase = False
-                    current.append(value)
-                except DotException:
-                    continue
-                except StopIteration:
-                    # Escapes nothing, ignore
-                    i.rewind(i.index - index)
             elif c == '[':
                 index = i.index
                 try:
