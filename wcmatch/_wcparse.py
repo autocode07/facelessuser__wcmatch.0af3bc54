@@ -888,10 +888,8 @@ class WcSplit(Generic[AnyStr]):
                 continue
 
             if c == '|':
-                split = i.index - 1
                 p = pattern[start + 1:split]
                 yield p
-                start = split
             elif c == '\\':
                 index = i.index
                 try:
@@ -899,7 +897,6 @@ class WcSplit(Generic[AnyStr]):
                 except StopIteration:
                     i.rewind(i.index - index)
             elif c == '[':
-                index = i.index
                 try:
                     self._sequence(i)
                 except StopIteration:
