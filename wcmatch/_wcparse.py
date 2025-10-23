@@ -1433,9 +1433,6 @@ class WcParse(Generic[AnyStr]):
                     self._handle_star(i, extended)
                 elif c == '.':
                     self._handle_dot(i, extended)
-                    if self.after_start:
-                        self.match_dot_dir = self.dot and not self.nodotdir
-                        self.reset_dir_track()
                 elif c == '?':
                     extended.append(self._restrict_sequence() + _QMARK)
                 elif c == '/':
@@ -1443,29 +1440,9 @@ class WcParse(Generic[AnyStr]):
                         extended.append(self._restrict_extended_slash())
                     extended.append(self.sep)
                 elif c == "|":
-                    if self.inv_nest:
-                        self.clean_up_inverse(extended, temp_inv_nest)
                     extended.append(c)
                     if temp_after_start:
                         self.set_start_dir()
-                elif c == '\\':
-                    try:
-                        extended.append(self._references(i))
-                    except DotException:
-                        continue
-                    except StopIteration:
-                        # We've reached the end.
-                        # Do nothing because this is going to abort the `extmatch` anyways.
-                        pass
-                elif c == '[':
-                    subindex = i.index
-                    try:
-                        extended.append(self._sequence(i))
-                    except StopIteration:
-                        i.rewind(i.index - subindex)
-                        extended.append(r'\[')
-                elif c != ')':
-                    extended.append(re.escape(c))
 
                 self.update_dir_state()
 
@@ -1473,35 +1450,6 @@ class WcParse(Generic[AnyStr]):
                 current.append((_QMARK_CAPTURE_GROUP if self.capture else _QMARK_GROUP).format(''.join(extended)))
             elif list_type == '*':
                 current.append((_STAR_CAPTURE_GROUP if self.capture else _STAR_GROUP).format(''.join(extended)))
-            elif list_type == '+':
-                current.append((_PLUS_CAPTURE_GROUP if self.capture else _PLUS_GROUP).format(''.join(extended)))
-            elif list_type == '@':
-                current.append((_CAPTURE_GROUP if self.capture else _GROUP).format(''.join(extended)))
-            elif list_type == '!':
-                self.inv_ext += 1
-                # If pattern is at the end, anchor the match to the end.
-                current.append((_EXCLA_CAPTURE_GROUP if self.capture else _EXCLA_GROUP).format(''.join(extended)))
-                if self.pathname:
-                    if not temp_after_start or self.match_dot_dir:
-                        star = self.path_star
-                    elif temp_after_start and not self.dot:
-                        star = self.path_star_dot2
-                    else:
-                        star = self.path_star_dot1
-                else:
-                    if not temp_after_start or self.dot:
-                        star = _STAR
-                    else:
-                        star = _NO_DOT + _STAR
-
-                if temp_after_start:
-                    star = self.need_char + star
-                # Place holder for closing, but store the proper star
-                # so we know which one to use
-                current.append(InvPlaceholder(star))
-
-            if temp_in_list:
-                self.clean_up_inverse(current, temp_inv_nest and self.inv_nest)
 
         except StopIteration:
             success = False
