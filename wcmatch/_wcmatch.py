@@ -246,7 +246,7 @@ class _Match(Generic[AnyStr]):
         return matched
 
 
-class WcRegexp(util.Immutable, Generic[AnyStr]):
+class WcRegexp(Generic[AnyStr]):
     """File name match object."""
 
     _include: tuple[Pattern[AnyStr], ...]
